@@ -1,218 +1,171 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { FaFacebook, FaInstagram, FaTwitter, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer style={{
-      backgroundColor: '#1e3a21',
-      color: 'white',
-      padding: '3rem 0 1rem',
-      marginTop: '4rem'
-    }}>
+    <footer className="footer islamic-pattern">
+      <style>{`
+        .footer {
+          background: #122615;
+          color: var(--white);
+          padding: 80px 0 40px;
+          margin-top: 100px;
+          position: relative;
+        }
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr 1.5fr;
+          gap: 60px;
+          margin-bottom: 60px;
+        }
+        .footer-brand h3 {
+          font-family: 'Playfair Display', serif;
+          font-size: 2.5rem;
+          margin-bottom: 24px;
+          color: var(--secondary);
+        }
+        .footer-brand p {
+          color: rgba(255,255,255,0.7);
+          line-height: 1.8;
+          margin-bottom: 32px;
+        }
+        .social-links {
+          display: flex;
+          gap: 16px;
+        }
+        .social-link {
+          width: 44px;
+          height: 44px;
+          background: rgba(255,255,255,0.05);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--white);
+          text-decoration: none;
+          transition: var(--transition);
+          font-size: 1.2rem;
+        }
+        .social-link:hover {
+          background: var(--secondary);
+          color: var(--primary-dark);
+          transform: translateY(-5px);
+        }
+        .footer-heading {
+          font-family: 'Inter', sans-serif;
+          font-size: 1.1rem;
+          font-weight: 700;
+          margin-bottom: 24px;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          color: var(--white);
+        }
+        .footer-links {
+          list-style: none;
+        }
+        .footer-links li {
+          margin-bottom: 12px;
+        }
+        .footer-link {
+          color: rgba(255,255,255,0.6);
+          text-decoration: none;
+          transition: var(--transition);
+          font-size: 0.95rem;
+        }
+        .footer-link:hover {
+          color: var(--secondary);
+          padding-left: 5px;
+        }
+        .contact-info li {
+          display: flex;
+          gap: 12px;
+          margin-bottom: 20px;
+          color: rgba(255,255,255,0.6);
+          font-size: 0.95rem;
+        }
+        .contact-icon {
+          color: var(--secondary);
+          margin-top: 4px;
+        }
+        .footer-bottom {
+          padding-top: 40px;
+          border-top: 1px solid rgba(255,255,255,0.1);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          color: rgba(255,255,255,0.4);
+          font-size: 0.85rem;
+        }
+        .legal-links {
+          display: flex;
+          gap: 24px;
+        }
+        @media (max-width: 1200px) {
+          .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        }
+        @media (max-width: 600px) {
+          .footer-grid { grid-template-columns: 1fr; }
+          .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+        }
+      `}</style>
       <div className="container">
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-          gap: '2rem',
-          marginBottom: '2rem'
-        }}>
-          {/* Company Info */}
-          <div>
-            <h3 style={{
-              fontSize: '1.5rem',
-              marginBottom: '1rem'
-            }}>
-              Barakah
-            </h3>
-            <p style={{
-              lineHeight: '1.6',
-              color: '#ccc',
-              marginBottom: '1rem'
-            }}>
-              Your trusted source for authentic Islamic products from sacred sites worldwide. 
-              We provide high-quality prayer services and Islamic merchandise to enhance your spiritual journey.
-            </p>
-            <div style={{
-              display: 'flex',
-              gap: '1rem'
-            }}>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{
-                color: 'white',
-                fontSize: '1.5rem',
-                textDecoration: 'none'
-              }}>📘</a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style={{
-                color: 'white',
-                fontSize: '1.5rem',
-                textDecoration: 'none'
-              }}>📷</a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{
-                color: 'white',
-                fontSize: '1.5rem',
-                textDecoration: 'none'
-              }}>🐦</a>
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <h3>Barakah</h3>
+            <p>Your sanctuary for authentic Islamic lifestyle products. We bridge the gap between tradition and modern elegance, bringing spiritual abundance to your home.</p>
+            <div className="social-links">
+              <a href="#" className="social-link"><FaFacebook /></a>
+              <a href="#" className="social-link"><FaInstagram /></a>
+              <a href="#" className="social-link"><FaTwitter /></a>
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 style={{
-              fontSize: '1.2rem',
-              marginBottom: '1rem',
-              color: '#4CAF50'
-            }}>
-              Quick Links
-            </h4>
-            <ul style={{
-              listStyle: 'none',
-              padding: 0
-            }}>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  Home
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/products" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  All Products
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/products?category=Prayer Caps" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  Prayer Caps
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/products?category=Tasbeeh Beads" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  Tasbeeh Beads
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/products?category=Islamic Books" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  Islamic Books
-                </Link>
-              </li>
+            <h4 className="footer-heading">Collections</h4>
+            <ul className="footer-links">
+              <li><Link to="/products?category=Prayer Caps" className="footer-link">Prayer Caps</Link></li>
+              <li><Link to="/products?category=Tasbeeh Beads" className="footer-link">Tasbeeh Beads</Link></li>
+              <li><Link to="/products?category=Islamic Books" className="footer-link">Islamic Literature</Link></li>
+              <li><Link to="/products" className="footer-link">New Arrivals</Link></li>
             </ul>
           </div>
 
-          {/* Customer Service */}
           <div>
-            <h4 style={{
-              fontSize: '1.2rem',
-              marginBottom: '1rem',
-              color: '#4CAF50'
-            }}>
-              Customer Service
-            </h4>
-            <ul style={{
-              listStyle: 'none',
-              padding: 0
-            }}>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/about" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  About Us
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/faq" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  FAQ
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/refund-policy" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  Returns & Refunds
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/about#services" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  Our Services
-                </Link>
-              </li>
-              <li style={{ marginBottom: '0.5rem' }}>
-                <Link to="/about#sacred-sources" style={{
-                  color: '#ccc',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s ease'
-                }}>
-                  Sacred Sources
-                </Link>
-              </li>
+            <h4 className="footer-heading">Support</h4>
+            <ul className="footer-links">
+              <li><Link to="/about" className="footer-link">About Us</Link></li>
+              <li><Link to="/faq" className="footer-link">Help Center</Link></li>
+              <li><Link to="/refund-policy" className="footer-link">Returns Policy</Link></li>
+              <li><Link to="/terms-conditions" className="footer-link">Terms of Service</Link></li>
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
-            <h4 style={{
-              fontSize: '1.2rem',
-              marginBottom: '1rem',
-              color: '#4CAF50'
-            }}>
-              Contact Information
-            </h4>
-            <div style={{
-              color: '#ccc',
-              lineHeight: '1.8'
-            }}>
-              <p>📧 info@islamicmerchandise.com</p>
-              <p>📞 +1 (555) 123-4567</p>
-              <p>📍 123 Islamic Street<br />Muslim City, MC 12345</p>
-              <p>🕒 Mon-Fri: 9AM-6PM<br />Sat-Sun: 10AM-4PM</p>
-            </div>
+            <h4 className="footer-heading">Contact</h4>
+            <ul className="contact-info" style={{ listStyle: 'none' }}>
+              <li>
+                <FaEnvelope className="contact-icon" />
+                <span>blessings@barakahstore.com</span>
+              </li>
+              <li>
+                <FaPhone className="contact-icon" />
+                <span>+1 (888) BARAKAH</span>
+              </li>
+              <li>
+                <FaMapMarkerAlt className="contact-icon" />
+                <span>Heritage Plaza, Suite 402<br />Medina District, 55432</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div style={{
-          borderTop: '1px solid #333',
-          paddingTop: '1rem',
-          textAlign: 'center',
-          color: '#999'
-        }}>
-          <p>
-            © 2024 Barakah. All rights reserved. | 
-            <Link to="/privacy-policy" style={{ color: '#4CAF50', textDecoration: 'none', marginLeft: '0.5rem' }}>
-              Privacy Policy
-            </Link> | 
-            <Link to="/terms-conditions" style={{ color: '#4CAF50', textDecoration: 'none', marginLeft: '0.5rem' }}>
-              Terms & Conditions
-            </Link>
-          </p>
+        <div className="footer-bottom">
+          <p>© 2024 Barakah Artisanal Store. All rights reserved.</p>
+          <div className="legal-links">
+            <Link to="/privacy-policy" className="footer-link">Privacy</Link>
+            <Link to="/cookies" className="footer-link">Cookies</Link>
+          </div>
         </div>
       </div>
     </footer>
